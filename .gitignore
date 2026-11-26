@@ -1,0 +1,4 @@
+build/
+dl/
+*.zip
+.DS_Store
