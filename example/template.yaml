@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Example Stockfish analysis function using the public stockfish-17-python layer (us-east-1).
+Description: Example Stockfish analysis function using the public stockfish-19-python layer (us-east-1).
 
 Resources:
   AnalyseFunction:
@@ -10,10 +10,10 @@ Resources:
       Handler: handler.lambda_handler
       Runtime: python3.13
       Architectures: [x86_64]
-      MemorySize: 3008        # about 2 vCPUs; Stockfish uses them all
+      MemorySize: 3008        # about 2 vCPUs; 5307 gives 3. Stockfish uses them all
       Timeout: 30
       Layers:
-        - arn:aws:lambda:us-east-1:111430522649:layer:stockfish-17-python:1
+        - arn:aws:lambda:us-east-1:111430522649:layer:stockfish-19-python:2
       FunctionUrlConfig:
         AuthType: AWS_IAM     # change to NONE only if you add your own limits
 
